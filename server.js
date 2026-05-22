@@ -69,6 +69,10 @@ app.get("/posts", async (req, res) => {
     res.json(posts)
 })
 
+app.get("/newuser", (req, res) => {
+    res.sendFile("newuser.html", {root: "../megaphone-frontent"})
+})
+
 // Creating a new user
 app.post("/users", async (req, res) => {
     const username = req.body.username
@@ -79,6 +83,11 @@ app.post("/users", async (req, res) => {
 
     const salt = crypto.randomBytes(16)
 
+    // Hash the password and create new user
+    // -3rd argument: how many times
+    // -4th argument: number of bytes
+    // -5th: model
+    // -6th: function run once we have the result (hashedPassword)
     crypto.pbkdf2(password, salt, 310000, 32, "sha256", async (err, hashedPassword) => {
         if (err) {
             return res.status(500).json({"message": "failed to hash password"})
